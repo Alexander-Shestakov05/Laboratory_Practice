@@ -5,11 +5,11 @@ int main(void){
     GPIO_Ini();
     while (1){
 
-        if(READ_BIT(GPIOC_IDR, GPIOC_IDR_PIN13) != 0){
-            SET_BIT(GPIOB_BSRR, GPIOB_BSRR_PIN7_SET); // установка 1 в 7 бит ODR
+        if(READ_BIT(GPIOC->IDR, GPIO_IDR_IDR_13) != 0){ // если на PC13 высокий уровень
+            SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS7); // то на PC13 высокий уровень
         }
         else{
-            SET_BIT(GPIOB_BSRR, GPIOB_BSRR_PIN7_RESET); // установка 0 в 7 бит ODR
+            SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR7); // иначе на PC13 низкий уровень
         }
     }
     
