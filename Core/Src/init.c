@@ -1,11 +1,46 @@
+
 #include "init.h"
 
-
 void GPIO_Ini(void){
-    SET_BIT(RCC->AHB1ENR, RCC_AHB1ENR_GPIOBEN | RCC_AHB1ENR_GPIOCEN); // включение тактирования порта B и C
 
-    SET_BIT(GPIOB->MODER, GPIO_MODER_MODE7_0); // установка 1 в 7 бит MODER (выход)
-    CLEAR_BIT(GPIOB->OTYPER, GPIO_OTYPER_OT7); // установка 0 в 7 бит OTYPER (push-pull)
-    SET_BIT(GPIOB->OSPEEDR, GPIO_OSPEEDER_OSPEEDR7_0); // установка 1 в 7 бит OSPEEDR (средняя скорость)
-    CLEAR_BIT(GPIOB->PUPDR, GPIO_PUPDR_PUPD7_0); // установка 0 в 7 бит PUPDR (без подтяжки)
+    // включаем тактирование портов GPIOF и GPIOE
+    SET_BIT(RCC->AHB1ENR, RCC_AHB1ENR_GPIOFEN);
+    SET_BIT(RCC->AHB1ENR, RCC_AHB1ENR_GPIOEEN);
+
+    // PF13 (D7), PF12 (D8), PF15 (D2), PE11 (D5) - светодиоды
+    // PF14 (D4) - кнопка
+    // настраиваем PF13 как выход
+    CLEAR_BIT(GPIOF->MODER, GPIO_MODER_MODE13_1);
+    SET_BIT(GPIOF->MODER, GPIO_MODER_MODE13_0);
+
+    // настраиваем PF12 (D8) как выход
+    CLEAR_BIT(GPIOF->MODER, GPIO_MODER_MODE12_1);
+    SET_BIT(GPIOF->MODER, GPIO_MODER_MODE12_0);
+
+    // настраиваем PF15 как выход
+    CLEAR_BIT(GPIOF->MODER, GPIO_MODER_MODE15_1);
+    SET_BIT(GPIOF->MODER, GPIO_MODER_MODE15_0);
+
+    // настраиваем PE11 как выход
+    CLEAR_BIT(GPIOE->MODER, GPIO_MODER_MODE11_1);
+    SET_BIT(GPIOE->MODER, GPIO_MODER_MODE11_0);
+
+    // настраиваем PF14 как вход
+    CLEAR_BIT(GPIOF->MODER, GPIO_MODER_MODE14_0 | GPIO_MODER_MODE14_1);
+
+    // настраиваем выходы PF13  PF12  PF15, PE11 на Push-pull
+    CLEAR_BIT(GPIOF->OTYPER, GPIO_OTYPER_OT13 | GPIO_OTYPER_OT12 | GPIO_OTYPER_OT15);
+    CLEAR_BIT(GPIOE->OTYPER, GPIO_OTYPER_OT11);
+
+    // настраиваем низкую скорость переключения PF13 PF12  PF15, PE11 
+    CLEAR_BIT(GPIOF->OSPEEDR, GPIO_OSPEEDER_OSPEEDR13 | GPIO_OSPEEDER_OSPEEDR12 | GPIO_OSPEEDER_OSPEEDR15);
+    CLEAR_BIT(GPIOE->OSPEEDR, GPIO_OSPEEDER_OSPEEDR11);
+
+    // отключаем подтяжки светодиодов PF13, PF12 PF15 PE11 
+    CLEAR_BIT(GPIOF->PUPDR, GPIO_PUPDR_PUPDR13 | GPIO_PUPDR_PUPDR12 | GPIO_PUPDR_PUPDR15);
+    CLEAR_BIT(GPIOE->PUPDR, GPIO_PUPDR_PUPDR11);
+
+    // включаем Pull-up для кнопки PF14
+    CLEAR_BIT(GPIOF->PUPDR, GPIO_PUPDR_PUPDR14_1);
+    SET_BIT(GPIOF->PUPDR, GPIO_PUPDR_PUPDR14_0);
 }
