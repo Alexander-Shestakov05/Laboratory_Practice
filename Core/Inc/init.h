@@ -13,8 +13,8 @@ void GPIO_Ini(void);
 #define MY_GPIOE_MODER              *(uint32_t*)(0x40021000UL + 0x00UL)
 #define MY_GPIOE_MODER_INP11        ~0x1800000UL
 #define MY_GPIOE_PUPDR              *(uint32_t*)(0x40021000UL + 0x0CUL)
-#define MY_GPIOE_PUPDR_PU11         0x800000UL
-#define MY_GPIOE_PUPDR_PU11_CLEAR   ~0x1800000UL
+#define MY_GPIOE_PUPDR_PU11         0x400000UL
+#define MY_GPIOE_PUPDR_PU11_CLEAR   0x1800000UL
 
 
 
